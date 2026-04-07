@@ -22,6 +22,7 @@ app.use(express.json());
 app.use("/api/usuarios", usuarios);
 app.use("/api/catalogo", catalogo);
 app.use("/api/reservas", reservas);
+app.use('/api/perfil', require('./routes/perfil'));
 
 app.use("/graphql", graphqlHTTP({
   schema,
