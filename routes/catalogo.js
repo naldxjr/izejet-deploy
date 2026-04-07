@@ -5,7 +5,7 @@ const auth = require("../middleware/auth");
 
 router.post("/", auth, async (req, res) => {
     try {
-        const { produto, descricao, preco } = req.body;
+        const { produto, descricao, preco, imagem, local, tag } = req.body;
 
         if (!produto || !descricao || preco == null) {
             return res.status(400).json({ msg: "Por favor, preencha todos os campos." });
@@ -14,7 +14,10 @@ router.post("/", auth, async (req, res) => {
         const item = new Catalogo({
             produto,
             descricao,
-            preco
+            preco,
+            imagem,
+            local,
+            tag
         });
 
         await item.save();

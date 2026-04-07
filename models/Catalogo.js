@@ -15,6 +15,18 @@ const CatalogoSchema = new mongoose.Schema({
     type: Number,
     required: true,
     min: 0
+  },
+  imagem: {
+    type: String,
+    trim: true
+  },
+  local: {
+    type: String,
+    trim: true
+  },
+  tag: {
+    type: String,
+    trim: true
   }
 }, { 
   timestamps: true 
