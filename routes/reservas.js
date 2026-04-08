@@ -5,7 +5,7 @@ const auth = require("../middleware/auth");
 
 router.post("/", auth, async (req, res) => {
     try {
-        const { usuario, cpf, produto } = req.body;
+        const { usuario, cpf, produto, data } = req.body;
 
         if (!usuario || !cpf || !produto) {
             return res.status(400).json({ msg: "Por favor, preencha todos os campos obrigatórios." });
@@ -14,7 +14,8 @@ router.post("/", auth, async (req, res) => {
         const reserva = new Reserva({
             usuario,
             cpf,
-            produto
+            produto,
+            data 
         });
 
         await reserva.save();
